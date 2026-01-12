@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryem Mangoud - Contact Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #D4A372;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(212, 163, 114, 0.15) 0%, rgba(184, 115, 51, 0) 70%);
+        }
+        
+        .shape:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            left: 85%;
+            animation-delay: 4s;
+        }
+        
+        .shape:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 15%;
+            animation-delay: 6s;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(5deg); 
+                opacity: 0.9;
+            }
+        }
+        
+        .profile-card {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.5),
+                0 1px 6px rgba(212, 163, 114, 0.3),
+                inset 0 1px 0 rgba(212, 163, 114, 0.1),
+                0 0 20px rgba(184, 115, 51, 0.2);
+            width: 100%;
+            max-width: 380px;
+            min-height: 500px;
+            overflow: hidden;
+            text-align: center;
+            padding: 40px 30px;
+            border: 1px solid rgba(212, 163, 114, 0.5);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 30px rgba(0, 0, 0, 0.7),
+                0 4px 12px rgba(212, 163, 114, 0.4),
+                inset 0 1px 0 rgba(212, 163, 114, 0.2),
+                0 0 30px rgba(184, 115, 51, 0.3);
+        }
+        
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #D4A372;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .contact-info {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0 40px;
+            border: 1px solid rgba(212, 163, 114, 0.3);
+            text-align: center;
+        }
+        
+        .info-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(212, 163, 114, 0.1);
+            color: #D4A372;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            margin-left: 15px;
+            border: 1px solid rgba(212, 163, 114, 0.3);
+        }
+        
+        .info-text {
+            text-align: right;
+            flex-grow: 1;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: #B87333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: #D4A372;
+            font-weight: 700;
+            word-break: break-all;
+        }
+        
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .icon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: rgba(20, 20, 20, 0.9);
+            color: #D4A372;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 163, 114, 0.3);
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                0 0 15px rgba(184, 115, 51, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 163, 114, 0.2), transparent);
+            transition: 0.6s;
+        }
+        
+        .icon-btn:hover::before {
+            left: 100%;
+        }
+        
+        .icon-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(184, 115, 51, 0.3);
+            border-color: #006716;
+            color: #006716;
+        }
+        
+        .icon-label {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #B87333;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .icon-container:hover .icon-label {
+            color: #006716;
+        }
+        
+        .floating-line {
+            position: absolute;
+            background: rgba(212, 163, 114, 0.3);
+            border-radius: 2px;
+            animation: line-float 12s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(184, 115, 51, 0.2);
+        }
+        
+        .floating-line:nth-child(1) {
+            width: 100px;
+            height: 2px;
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-line:nth-child(2) {
+            width: 70px;
+            height: 2px;
+            top: 60%;
+            left: 90%;
+            animation-delay: 4s;
+        }
+        
+        .floating-line:nth-child(3) {
+            width: 80px;
+            height: 2px;
+            top: 85%;
+            left: 70%;
+            animation-delay: 8s;
+        }
+        
+        @keyframes line-float {
+            0%, 100% { 
+                transform: translateX(0) rotate(0deg); 
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(15px) rotate(2deg); 
+                opacity: 0.8;
+            }
+        }
+        
+        .glow-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 163, 114, 0.08), transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #B87333;
+            z-index: 10;
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 163, 114, 0.3);
+            width: auto;
+            max-width: 90%;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer:hover {
+            background: rgba(30, 30, 30, 0.8);
+            border-color: rgba(212, 163, 114, 0.5);
+            box-shadow: 0 0 15px rgba(184, 115, 51, 0.2);
+        }
+        
+        .footer a {
+            color: #D4A372;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .footer a:hover {
+            color: #006716;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        @media (max-width: 380px) {
+            .profile-card {
+                padding: 25px 15px;
+                max-width: 320px;
+                min-height: 450px;
+            }
+            
+            .name {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+            
+            .contact-info {
+                padding: 20px;
+                margin: 15px 0 30px;
+            }
+            
+            .icon-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 24px;
+            }
+            
+            .contact-icons {
+                gap: 20px;
+            }
+            
+            .footer {
+                padding: 10px 16px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 340px) {
+            .profile-card {
+                padding: 20px 12px;
+                max-width: 300px;
+                min-height: 420px;
+            }
+            
+            .name {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+            
+            .contact-info {
+                padding: 15px;
+                margin: 10px 0 25px;
+            }
+            
+            .icon-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 22px;
+            }
+            
+            .contact-icons {
+                gap: 15px;
+            }
+            
+            .footer {
+                font-size: 0.7rem;
+                padding: 8px 14px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .profile-card {
+                max-width: 420px;
+                padding: 50px 40px;
+                min-height: 550px;
+            }
+            
+            .name {
+                font-size: 36px;
+                margin-bottom: 50px;
+            }
+            
+            .contact-info {
+                padding: 30px;
+                margin: 30px 0 50px;
+            }
+            
+            .footer {
+                font-size: 0.9rem;
+                padding: 15px 30px;
+            }
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .magic-sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 0 10px 2px #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        
+        <div class="floating-line"></div>
+        <div class="floating-line"></div>
+        <div class="floating-line"></div>
+    </div>
+    
+    <div class="content-wrapper">
+        <div class="profile-card">
+            <div class="glow-effect"></div>
+            
+            <h1 class="name">Maryem Mangoud</h1>
+            
+            
+            <div class="contact-icons">
+                <div class="icon-container">
+                    <button class="icon-btn" id="whatsappBtn">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <div class="icon-label">WhatsApp</div>
+                </div>
+                
+                <div class="icon-container">
+                    <button class="icon-btn" id="emailBtn">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <div class="icon-label">Mail</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Website by : <a href="https://alahmryousef-cmd.github.io/yousefalahmr-Bio/" target="_blank">Yousef Alahmr</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const shapesContainer = document.querySelector('.floating-shapes');
+            
+            // إنشاء أشكال عشوائية إضافية
+            for (let i = 0; i < 4; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                shape.style.width = `${50 + Math.random() * 70}px`;
+                shape.style.height = shape.style.width;
+                shape.style.left = `${Math.random() * 85}%`;
+                shape.style.top = `${Math.random() * 85}%`;
+                shape.style.animationDelay = `${Math.random() * 8}s`;
+                shape.style.background = `radial-gradient(circle, rgba(212, 163, 114, ${0.1 + Math.random() * 0.1}) 0%, rgba(184, 115, 51, 0) 70%)`;
+                shapesContainer.appendChild(shape);
+            }
+            
+            // إنشاء خطوط عائمة إضافية
+            for (let i = 0; i < 3; i++) {
+                const line = document.createElement('div');
+                line.className = 'floating-line';
+                line.style.width = `${30 + Math.random() * 80}px`;
+                line.style.height = '1px';
+                line.style.left = `${Math.random() * 85}%`;
+                line.style.top = `${Math.random() * 85}%`;
+                line.style.animationDelay = `${Math.random() * 12}s`;
+                line.style.background = `rgba(212, 163, 114, ${0.1 + Math.random() * 0.2})`;
+                shapesContainer.appendChild(line);
+            }
+            
+            // تأثير الظهور التدريجي للأيقونات
+            const iconButtons = document.querySelectorAll('.icon-btn');
+            iconButtons.forEach((button, index) => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    button.style.transition = 'all 0.5s ease';
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, 300 + (index * 150));
+            });
+            
+            // إضافة تأثير الشرر عند النقر على الأيقونات
+            function createSparkle(x, y) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'magic-sparkle';
+                sparkle.style.left = `${x}px`;
+                sparkle.style.top = `${y}px`;
+                
+                document.body.appendChild(sparkle);
+                
+                // تأثير ظهور واختفاء الشرر
+                sparkle.animate([
+                    { opacity: 0, transform: 'scale(0)' },
+                    { opacity: 1, transform: 'scale(1.5)' },
+                    { opacity: 0, transform: 'scale(0.5)' }
+                ], {
+                    duration: 600,
+                    easing: 'ease-out'
+                });
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 600);
+            }
+            
+            // أحداث النقر على الأيقونات
+            document.getElementById('whatsappBtn').addEventListener('click', function(e) {
+                createSparkle(e.clientX, e.clientY);
+                setTimeout(() => {
+                    window.open('https://wa.me/201040849249');
+                }, 300);
+            });
+            
+            
+            document.getElementById('emailBtn').addEventListener('click', function() {
+                const email = 'miraahmed20mohamedabdallh7@gmail.com';
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
+                window.open(gmailUrl, '_blank');
+                animateButtonClick(this);
+            });
+            
+            // تأثيرات عشوائية للشرر في الخلفية
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createSparkle(x, y);
+                }
+            }, 800);
+        });
+
+        // منع التكبير/التصغير عند النقر المزدوج على الهاتف
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
